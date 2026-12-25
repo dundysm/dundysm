@@ -1,10 +1,18 @@
 {
- "rows": [
+ "upstream": [
   [
    {
     "label": "inference serving",
-    "accent": "#eaa16f",
     "items": [
+     {
+      "repo": "vllm-project/vllm",
+      "prs": [
+       69708,
+       73394,
+       67062
+      ],
+      "desc": "the outlines check rejected valid regexes like [^\"]+$ with a 400 and let unbuildable ones through to the engine; it now knows the missing node types"
+     },
      {
       "repo": "vllm-project/production-stack",
       "prs": [
@@ -15,108 +23,154 @@
       "desc": "prefix-aware routing fell back to windowed qps, which pinned sessions to saturated backends; now least-inflight"
      },
      {
-      "repo": "ray-project/ray",
+      "repo": "vllm-project/router",
       "prs": [
-       66307
+       456,
+       564,
+       450
       ],
-      "desc": "handle-metric staleness compared clocks across machines; now aged by the controller's monotonic receive time"
+      "desc": "proxy-connection, a hop-by-hop alias of connection, was forwarded to workers; now stripped both ways"
+     },
+     {
+      "repo": "vllm-project/semantic-router",
+      "prs": [
+       7993,
+       7818,
+       7828,
+       8064
+      ],
+      "desc": "a context-length error longer than 64 KiB was cut mid-json, so the wider backend was never tried; the refusal is now read from the excerpt"
      },
      {
       "repo": "ai-dynamo/dynamo",
       "prs": [
-       15371
+       15371,
+       15560
       ],
       "desc": "p/d decode dropped multi_modal_data, so same-size images collided in the prefix cache and reused each other's kv"
+     },
+     {
+      "repo": "ray-project/ray",
+      "prs": [
+       66307
+      ],
+      "desc": "serve handle-metric staleness compared clocks across machines; now aged by the controller's receive time"
+     },
+     {
+      "repo": "NVIDIA/TensorRT-LLM",
+      "prs": [
+       22134,
+       22127
+      ],
+      "desc": "a multi-input embedding request could be left half enqueued when the queue filled up; it now goes in all or nothing"
      },
      {
       "repo": "NVIDIA/TensorRT-Model-Connect",
       "prs": [
        1284
       ],
-      "desc": "zephyr and tinyllama chat templates were misdetected as phi, so the first decode step returned eos"
+      "desc": "zephyr and tinyllama chat templates were detected as phi, so the first decode step returned eos"
      },
      {
-      "repo": "ai-dynamo/aiperf",
+      "repo": "ai-dynamo/frontend-crates",
       "prs": [
-       1436,
-       1419
+       657,
+       600,
+       599
       ],
-      "desc": "late warmup histogram samples leaked into profiling server metrics; warmup now waits for the flush before its last scrape"
+      "desc": "chat templates printed lists and dicts as json, not python str, so prompts and token ids differed from transformers; now they match"
      },
      {
-      "repo": "vllm-project/router",
+      "repo": "ai-dynamo/evenmoe",
       "prs": [
-       456
+       27,
+       45,
+       43,
+       42
       ],
-      "desc": "proxy-connection, a hop-by-hop alias of connection, was forwarded to workers; now stripped both ways"
+      "desc": "the waterfill kernel failed to compile for ep sizes like 6 or 72 and picked wrong ranks past 32; now it works for every size"
+     },
+     {
+      "repo": "kserve/kserve",
+      "prs": [
+       6595
+      ],
+      "desc": "a gzipped single-file model from an http uri was saved as .gz.tar, so the runtime found no model; now it keeps its real name"
+     },
+     {
+      "repo": "vllm-project/agentic-api",
+      "prs": [
+       526
+      ],
+      "desc": "web_search accepted a date range that ended before it started and quietly found nothing; now it's a correctable tool error"
      }
     ]
    },
    {
-    "label": "robotics & sim",
-    "accent": "#eaa16f",
-    "items": [
-     {
-      "repo": "google-deepmind/mujoco_warp",
-      "prs": [
-       1813
-      ],
-      "desc": "contact sensors asking for linvel or angvel raised NotImplementedError; now computed in the velocity stage, matching mujoco c"
-     },
-     {
-      "repo": "google-deepmind/mujoco_menagerie",
-      "prs": [
-       334
-      ],
-      "desc": "go2 mjx back-thigh range and calf torque (24 vs 45.43 nm) had drifted from the urdf; now they match"
-     },
-     {
-      "repo": "moveit/moveit2",
-      "prs": [
-       3853
-      ],
-      "desc": "execution_complete_ was a plain bool read outside its mutex, a c++ data race; now std::atomic"
-     },
-     {
-      "repo": "newton-physics/newton",
-      "prs": [
-       4780,
-       4782,
-       4671,
-       4777
-      ],
-      "desc": "mjcf import parsed a mesh file again for every geom using it; now once per import (go2: 1924 → 972 ms)"
-     },
-     {
-      "repo": "Roboparty/rpo_description",
-      "prs": [
-       5
-      ],
-      "desc": "15 mjcf joint ranges and every motor limit had drifted from the urdf; synced, plus a script that fails on drift"
-     },
-     {
-      "repo": "Roboparty/human-humanoid-tools",
-      "prs": [
-       14
-      ],
-      "desc": "the wheel never shipped the reference poses, so lafan retargeting fell back to a synthetic rest pose; now packaged"
-     }
-    ]
-   }
-  ],
-  [
-   {
     "label": "gpu clusters",
-    "accent": "#eaa16f",
     "items": [
      {
       "repo": "kubernetes-sigs/kueue",
       "prs": [
        16630,
        17346,
-       17407
+       21178,
+       20138
       ],
-      "desc": "a new leader could schedule from a half-filled cache, so occupied nodes looked free and cohort quota went missing; now it waits for the initial sync"
+      "desc": "a new leader could schedule from a half-filled cache, so occupied nodes looked free and cohort quota went missing; it now waits for the initial sync"
+     },
+     {
+      "repo": "kubernetes-sigs/jobset",
+      "prs": [
+       1421,
+       1431,
+       1434
+      ],
+      "desc": "once a leader pod succeeded, a retried follower was rejected forever and the job never finished; it now follows the finished leader"
+     },
+     {
+      "repo": "kubernetes-sigs/dra-driver-nvidia-gpu",
+      "prs": [
+       1630
+      ],
+      "desc": "on gpus without time-slice support, the reset failed every claim's unprepare; now it's skipped"
+     },
+     {
+      "repo": "kubernetes-sigs/dra-example-driver",
+      "prs": [
+       303,
+       314,
+       307,
+       310
+      ],
+      "desc": "some gpu partition counts gave capacities the api rejects, so the node published no gpus at all; now rounded to valid steps"
+     },
+     {
+      "repo": "kai-scheduler/KAI-Scheduler",
+      "prs": [
+       2670,
+       2662
+      ],
+      "desc": "it read suspended where kuberay writes suspend, so suspended workers still counted toward the gang and it could never be satisfied; now the right field"
+     },
+     {
+      "repo": "ai-dynamo/grove",
+      "prs": [
+       1023,
+       1041,
+       1076
+      ],
+      "desc": "parent pods that were shutting down still counted as ready, so children could start against them; now they don't"
+     },
+     {
+      "repo": "sgl-project/rbg",
+      "prs": [
+       674,
+       699,
+       690,
+       684
+      ],
+      "desc": "in a restart wave, new pods could join a ring with old, dying peers; replacements now wait until the old generation is gone"
      },
      {
       "repo": "NVIDIA/gpu-operator",
@@ -145,27 +199,407 @@
       "prs": [
        243
       ],
-      "desc": "the controller oomkilled at 128Mi on ~141 nodes (idle 130-156Mi); raised to 256Mi with sizing guidance"
+      "desc": "the controller oomkilled at 128Mi on ~141 nodes; raised to 256Mi with sizing guidance"
+     },
+     {
+      "repo": "aws/eks-charts",
+      "prs": [
+       1365
+      ],
+      "desc": "the fluent-bit chart had no way to ship lua filters; now an optional configmap mounts them"
      }
     ]
    },
    {
-    "label": "training & kernels",
-    "accent": "#eaa16f",
+    "label": "benchmarks & tooling",
     "items": [
      {
-      "repo": "flashinfer-ai/flashinfer",
+      "repo": "ai-dynamo/aiperf",
       "prs": [
-       5335
+       1436,
+       1419,
+       1723,
+       1809
       ],
-      "desc": "the blackwell gdn kernel freed a tmem stage while loads from it were in flight, so the next mma could overwrite it; now fenced"
+      "desc": "late warmup histogram samples leaked into profiling server metrics; warmup now waits for the flush before its last scrape"
+     },
+     {
+      "repo": "ai-dynamo/nixl",
+      "prs": [
+       2831,
+       2887,
+       2841,
+       2850
+      ],
+      "desc": "kvbench split kv size evenly across tp ranks even when heads are replicated, so io sizes came out too small; now whole heads per rank"
+     },
+     {
+      "repo": "vllm-project/guidellm",
+      "prs": [
+       1682
+      ],
+      "desc": "api keys in query params and passwords in the target url ended up in plain text in reports; now masked"
+     },
+     {
+      "repo": "vllm-project/llm-compressor",
+      "prs": [
+       3514,
+       3614
+      ],
+      "desc": "tracing gave every gemma4 layer its own empty kv dict, so the first shared layer hit a KeyError; now they share one"
+     },
+     {
+      "repo": "vllm-project/compressed-tensors",
+      "prs": [
+       1016
+      ],
+      "desc": "the moe layout was guessed from the first tensor's rank, so gpt-oss checkpoints failed to load; now read from tensor names"
+     },
+     {
+      "repo": "ai-dynamo/aisim",
+      "prs": [
+       1080,
+       1175,
+       1173
+      ],
+      "desc": "attention dp was counted twice for trt-llm moe, doubling the gpus per worker; now counted once"
+     },
+     {
+      "repo": "ai-dynamo/aitune",
+      "prs": [
+       306,
+       363,
+       302,
+       321
+      ],
+      "desc": "strategies built in a different order than the graphs were recorded went to the wrong graph; now matched by graph"
+     },
+     {
+      "repo": "NVIDIA-NeMo/DataDesigner",
+      "prs": [
+       1218
+      ],
+      "desc": "max_retries did nothing for remote validators because post requests were never retried; now they are"
+     },
+     {
+      "repo": "NVIDIA/NeMo-Agent-Toolkit",
+      "prs": [
+       2702
+      ],
+      "desc": "any span with an event crashed the otlp exporter and dropped its whole batch; now it exports"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "label": "robotics & sim",
+    "items": [
+     {
+      "repo": "newton-physics/newton",
+      "prs": [
+       4780,
+       4782,
+       6133,
+       5292
+      ],
+      "desc": "mjcf import parsed a mesh file again for every geom using it; now once per import (go2: 1924 → 972 ms)"
+     },
+     {
+      "repo": "google-deepmind/mujoco_warp",
+      "prs": [
+       1813,
+       2052,
+       2055,
+       1852
+      ],
+      "desc": "contact sensors asking for linvel or angvel raised NotImplementedError; now computed in the velocity stage, matching mujoco c"
+     },
+     {
+      "repo": "isaac-sim/IsaacLab",
+      "prs": [
+       9495,
+       9534,
+       9565,
+       9700
+      ],
+      "desc": "one joint with infinite limits turned the ik targets of the whole arm into nan; unbounded joints now drop out of limit avoidance"
+     },
+     {
+      "repo": "google-deepmind/mujoco_menagerie",
+      "prs": [
+       334
+      ],
+      "desc": "go2 mjx back-thigh range and calf torque (24 vs 45.43 nm) had drifted from the urdf; now they match"
+     },
+     {
+      "repo": "moveit/moveit2",
+      "prs": [
+       3853
+      ],
+      "desc": "execution_complete_ was a plain bool read outside its mutex, a data race; now std::atomic"
+     },
+     {
+      "repo": "Roboparty/rpo_description",
+      "prs": [
+       5
+      ],
+      "desc": "15 mjcf joint ranges and every motor limit had drifted from the urdf; synced, plus a script that fails on drift"
+     },
+     {
+      "repo": "Roboparty/human-humanoid-tools",
+      "prs": [
+       14
+      ],
+      "desc": "the wheel never shipped the reference poses, so lafan retargeting fell back to a synthetic rest pose; now packaged"
+     }
+    ]
+   },
+   {
+    "label": "llm-d",
+    "items": [
+     {
+      "repo": "llm-d/llm-d-router",
+      "prs": [
+       4525,
+       5153,
+       4918,
+       4799
+      ],
+      "desc": "prefix scoring credited the block holding the last prompt token, which vllm always recomputes; that block no longer counts"
+     },
+     {
+      "repo": "llm-d/llm-d-batch-gateway",
+      "prs": [
+       785,
+       788
+      ],
+      "desc": "batch outputs were read back into memory and failed past s3's 5 GiB put limit, after all the inference had run; now copied server-side in parts"
+     },
+     {
+      "repo": "llm-d/llm-d-async",
+      "prs": [
+       616,
+       542
+      ],
+      "desc": "a late heartbeat renewal could drop the handle of a request that had just been claimed again; it now removes only its own"
+     },
+     {
+      "repo": "llm-d/llm-d-api-extensions",
+      "prs": [
+       8,
+       9
+      ],
+      "desc": "kv cache capacity was overstated for sliding-window and hybrid models; it now counts blocks in every cache group, as vllm does"
+     },
+     {
+      "repo": "llm-d-incubation/kv-cache-evictor",
+      "prs": [
+       7,
+       8
+      ],
+      "desc": "files named with the full block hash were deleted without an event, so the router kept routing to blocks that were gone; now published"
+     },
+     {
+      "repo": "llm-d-incubation/llm-d-semantic-classifier",
+      "prs": [
+       53
+      ],
+      "desc": "lookup and insert took two cache locks in opposite orders, so workers could deadlock; now one order"
+     },
+     {
+      "repo": "llm-d-incubation/llm-d-planner",
+      "prs": [
+       396
+      ],
+      "desc": "kv cache memory for the whole cluster was divided by per-gpu token size, overstating blocks by tp × pp; now sized per gpu"
+     },
+     {
+      "repo": "llm-d-incubation/llm-d-modelservice",
+      "prs": [
+       288
+      ],
+      "desc": "the chart used annotation keys the dual-pods controller had renamed, so requesters held their gpu forever; now they match"
+     },
+     {
+      "repo": "llm-d/llm-d-inference-sim",
+      "prs": [
+       1041,
+       901
+      ],
+      "desc": "logprobs text_offset counted bytes; now characters, as vllm does"
+     },
+     {
+      "repo": "llm-d/llm-d-benchmark",
+      "prs": [
+       2177
+      ],
+      "desc": "compound only-when guards parsed as no guard, so steps meant for other setups ran anyway; now parsed and honored"
+     },
+     {
+      "repo": "llm-d/llm-d-prism",
+      "prs": [
+       207,
+       199
+      ],
+      "desc": "tokens in kubernetes env entries slipped past the scrubber because they sit under a plain value key; now redacted by entry name"
+     },
+     {
+      "repo": "llm-d-incubation/llm-d-validate",
+      "prs": [
+       266,
+       262
+      ],
+      "desc": "preflight matched NO_PROXY hosts only verbatim and refused valid setups; now it reads suffixes, wildcards and ports like httpx"
+     }
+    ]
+   },
+   {
+    "label": "training",
+    "items": [
+     {
+      "repo": "NVIDIA/Megatron-LM",
+      "prs": [
+       7692,
+       7530
+      ],
+      "desc": "packed sequences with context parallelism indexed a rotary table that had already been sliced; the early slice is now skipped"
+     },
+     {
+      "repo": "NVIDIA-NeMo/Megatron-Bridge",
+      "prs": [
+       6885,
+       7118,
+       7116,
+       6887
+      ],
+      "desc": "step-3.5's sliding window was one token wider than the reference: 513 keys, not 512; now they match"
+     },
+     {
+      "repo": "NVIDIA-NeMo/Automodel",
+      "prs": [
+       3999,
+       5175,
+       5275,
+       5122
+      ],
+      "desc": "nemotron-h checkpoints saved with a singular embedding key failed dtensor load; both key forms now map"
+     },
+     {
+      "repo": "deepspeedai/DeepSpeed",
+      "prs": [
+       9071,
+       9056
+      ],
+      "desc": "rank 0 marked a checkpoint as latest before the other ranks had saved, so a crash left one that couldn't load; now it waits for all of them"
      },
      {
       "repo": "NVIDIA/TransformerEngine",
       "prs": [
-       3565
+       3565,
+       4091
       ],
       "desc": "non-fp8 gemm never set cublaslt's bias dtype, so a bf16 bias read as fp32 ran out of bounds; now rejected"
+     },
+     {
+      "repo": "NVIDIA-NeMo/RL",
+      "prs": [
+       5361
+      ],
+      "desc": "the dapo overlong penalty had no floor, so one long multi-turn rollout could score -12; an opt-in floor now caps it"
+     },
+     {
+      "repo": "NVIDIA-NeMo/Emerging-Optimizers",
+      "prs": [
+       360,
+       367
+      ],
+      "desc": "the order-3 procrustes step returned all nan for a symmetric matrix, including the identity psgd starts from; now a zero step"
+     },
+     {
+      "repo": "vllm-project/speculators",
+      "prs": [
+       1387
+      ],
+      "desc": "validation was re-packed every epoch, so the loss moved for an unchanged model; the packing is now fixed"
+     },
+     {
+      "repo": "sgl-project/SpecForge",
+      "prs": [
+       1369,
+       1340,
+       1296,
+       1337
+      ],
+      "desc": "an interrupted data prep left a truncated train file that the next run reused as finished; now it doesn't"
+     },
+     {
+      "repo": "NVIDIA-NeMo/Gym",
+      "prs": [
+       6622,
+       6112
+      ],
+      "desc": "one grep on a made-up path marked a whole rollout unhealthy; now only when no other search worked"
+     },
+     {
+      "repo": "NVIDIA-NeMo/labs-molt",
+      "prs": [
+       343
+      ],
+      "desc": "anthropic-style tools reached the chat template unconverted, so their parameters rendered empty; now mapped to the openai shape"
+     },
+     {
+      "repo": "NVIDIA-NeMo/Speech",
+      "prs": [
+       16610
+      ],
+      "desc": "the asr calibration metric counted some scores twice and dropped others; every score now lands in exactly one bin"
+     }
+    ]
+   },
+   {
+    "label": "kernels & compilers",
+    "items": [
+     {
+      "repo": "flashinfer-ai/flashinfer",
+      "prs": [
+       5335,
+       10705,
+       9414,
+       9367
+      ],
+      "desc": "the blackwell gdn kernel freed a tmem stage while loads from it were in flight, so the next mma could overwrite it; now fenced"
+     },
+     {
+      "repo": "triton-lang/triton",
+      "prs": [
+       12730
+      ],
+      "desc": "the interpreter raised OverflowError on constants that compiled kernels wrap; now it wraps them too"
+     },
+     {
+      "repo": "apache/tvm",
+      "prs": [
+       20861
+      ],
+      "desc": "onnx ThresholdedRelu gave nan for nan and -inf inputs and failed on float16 and float64; now lowered with where"
+     },
+     {
+      "repo": "tracel-ai/cubecl",
+      "prs": [
+       2153,
+       2022,
+       2162,
+       2161
+      ],
+      "desc": "the expm1 polyfill lost most of its bits just past 1e-5, up to 0.9% off on cuda; now a polynomial below 0.5"
+     },
+     {
+      "repo": "tracel-ai/burn",
+      "prs": [
+       6495
+      ],
+      "desc": "targets masked with -100 went straight into gather, a panic on cpu and half the loss on wgpu; cross entropy now takes ignore_index"
      },
      {
       "repo": "huggingface/candle",
@@ -175,36 +609,47 @@
       "desc": "rms_norm always failed on an unconditional bias lookup and lazy VarMap init broke; both work again"
      },
      {
-      "repo": "NVIDIA-NeMo/Automodel",
+      "repo": "sonos/tract",
       "prs": [
-       3999
+       3234
       ],
-      "desc": "nemotron-h checkpoints saved with a singular embedding key failed dtensor load; both key forms now map"
+      "desc": "asking for one thread still ran matmuls on every core; now they run inline on the calling thread"
      }
     ]
    }
   ]
  ],
  "review_orgs": [
-  "NVIDIA",
-  "google-deepmind",
-  "dimforge",
-  "vllm-project",
-  "ray-project",
-  "apache",
-  "ai-dynamo",
+  "llm-d",
   "NVIDIA-NeMo",
-  "sgl-project",
-  "huggingface",
-  "tracel-ai",
-  "openvla",
-  "flashinfer-ai",
-  "kserve",
-  "isaac-sim",
+  "ai-dynamo",
+  "vllm-project",
   "kubernetes-sigs",
-  "ollama"
+  "NVIDIA",
+  "sgl-project",
+  "flashinfer-ai",
+  "ray-project",
+  "newton-physics",
+  "google-deepmind",
+  "kai-scheduler",
+  "kserve",
+  "moveit"
  ],
  "projects": [
+  {
+   "href": "https://github.com/dundysm/steadyhand",
+   "alt": "steadyhand: turns a written lab protocol into a robot program for hamilton and opentrons, and rehearses every move in physics before it touches a real bench",
+   "art": "stills/steadyhand.jpg",
+   "title": "steadyhand",
+   "desc": "turns a written lab protocol into a robot program for hamilton and opentrons, and rehearses every move in physics before it touches a real bench",
+   "tags": [
+    "lab automation",
+    "hamilton",
+    "opentrons",
+    "mujoco"
+   ],
+   "wide": true
+  },
   {
    "href": "https://github.com/dundysm/r1-sparring-gym",
    "alt": "r1 sparring gym: mjlab footwork policies for a simulated unitree r1, sparring a second r1 on its own motors; 127/128 hard held-out bouts survived",
@@ -307,6 +752,30 @@
     "blender",
     "decision eval",
     "prompt ablation"
+   ]
+  },
+  {
+   "href": "https://dundysm.github.io/toothfairy/",
+   "alt": "toothfairy: dental practice management, in alpha: scheduling, charting, imaging, billing and insurance claims in one app",
+   "art": "stills/toothfairy.jpg",
+   "title": "toothfairy",
+   "desc": "dental practice management, in alpha: scheduling, charting, imaging, billing and insurance claims in one app",
+   "tags": [
+    "healthcare",
+    "full stack",
+    "postgres"
+   ]
+  },
+  {
+   "href": "https://chromewebstore.google.com/detail/retinaflow/pldbmpjgjikjadekeikikhomahjeplee",
+   "alt": "retinaflow: voice-to-chart ai for ophthalmologists: dictate once and a chrome extension fills the emr chart",
+   "art": "covers/retinaflow.png",
+   "title": "retinaflow",
+   "desc": "voice-to-chart ai for ophthalmologists: dictate once and a chrome extension fills the emr chart",
+   "tags": [
+    "applied ai",
+    "healthcare",
+    "chrome extension"
    ]
   }
  ]
